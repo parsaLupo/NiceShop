@@ -1,0 +1,32 @@
+{% extends 'shared/-layout.html' %}
+
+{% block title %}بازیابی کلمه عبور{% endblock %}
+
+{% block content %}
+    <div class="container">
+		<section id="form"><!--form-->
+			<div class="row">
+
+				<div class="col-sm-6 col-md-offset-3">
+					<div class="signup-form"><!--sign up form-->
+						<h2>بازیابی</h2>
+						<form method="post" action="{% url 'reset-page'  email_active_code=user.email_active_code%}">
+                            {% csrf_token %}
+
+                            {{ resetpass_form.password.label_tag }}
+                            {{ resetpass_form.password }}
+                            {{ resetpass_form.password.errors }}
+                            {{resetpass_form.confirm_password.label_tag }}
+                            {{ resetpass_form.confirm_password }}
+                            {{resetpass_form.confirm_password.errors }}
+
+                            <p><a href="{% url 'forgot-page' %}">بازیابی کلمه عبور</a></p>
+							<button type="submit" class="btn btn-default">ثبت نام</button>
+						</form>
+					</div><!--/sign up form-->
+				</div>
+			</div>
+		</section>
+	</div>
+
+{% endblock %}
